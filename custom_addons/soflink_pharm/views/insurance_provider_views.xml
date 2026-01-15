@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+<record id="view_pharmacy_insurance_provider_tree" model="ir.ui.view">
+<field name="name">pharmacy.insurance.provider.tree</field><field name="model">pharmacy.insurance.provider</field>
+<field name="arch" type="xml"><list><field name="name"/><field name="code"/><field name="status" widget="badge"/></list></field>
+</record>
+<record id="view_pharmacy_insurance_provider_form" model="ir.ui.view">
+<field name="name">pharmacy.insurance.provider.form</field><field name="model">pharmacy.insurance.provider</field>
+<field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="code"/><field name="phone"/><field name="email"/><field name="status"/></group></sheet></form></field>
+</record>
+<record id="action_pharmacy_insurance_provider" model="ir.actions.act_window">
+<field name="name">Insurance Providers</field><field name="res_model">pharmacy.insurance.provider</field><field name="view_mode">tree,form</field>
+</record>
+</data></odoo>

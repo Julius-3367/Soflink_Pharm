@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+<record id="view_insurance_verification_wizard_form" model="ir.ui.view">
+<field name="name">insurance.verification.wizard.form</field><field name="model">insurance.verification.wizard</field>
+<field name="arch" type="xml"><form string="Insurance Verification"><sheet><group><field name="patient_id"/><field name="insurance_provider_id"/><field name="policy_number"/><field name="status"/></group><footer><button string="Verify" name="action_verify" type="object" class="btn-primary"/><button string="Cancel" class="btn-secondary" special="cancel"/></footer></sheet></form></field>
+</record>
+</data></odoo>

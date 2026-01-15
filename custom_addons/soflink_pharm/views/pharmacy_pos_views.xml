@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+<record id="view_pharmacy_pos_tree" model="ir.ui.view">
+<field name="name">pharmacy.pos.tree</field><field name="model">pharmacy.pos</field>
+<field name="arch" type="xml"><list><field name="name"/><field name="patient_id"/><field name="transaction_date"/><field name="total"/><field name="status" widget="badge"/></list></field>
+</record>
+<record id="action_pharmacy_pos" model="ir.actions.act_window">
+<field name="name">POS Transactions</field><field name="res_model">pharmacy.pos</field><field name="view_mode">tree,form</field>
+</record>
+</data></odoo>

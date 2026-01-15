@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+<record id="view_pharmacy_insurance_claim_tree" model="ir.ui.view">
+<field name="name">pharmacy.insurance.claim.tree</field><field name="model">pharmacy.insurance.claim</field>
+<field name="arch" type="xml"><list><field name="claim_number"/><field name="patient_id"/><field name="insurance_provider_id"/><field name="total_amount"/><field name="status" widget="badge"/></list></field>
+</record>
+<record id="action_pharmacy_insurance_claim" model="ir.actions.act_window">
+<field name="name">Insurance Claims</field><field name="res_model">pharmacy.insurance.claim</field><field name="view_mode">tree,form</field>
+</record>
+</data></odoo>

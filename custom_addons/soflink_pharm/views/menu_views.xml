@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Main Menu -->
+        <menuitem id="menu_pharmacy_root" 
+                  name="Soflink Pharm" 
+                  sequence="10"
+                  web_icon="soflink_pharm,static/description/icon.png"/>
+        
+        <!-- Dashboard -->
+        <menuitem id="menu_pharmacy_dashboard" 
+                  name="Dashboard" 
+                  parent="menu_pharmacy_root" 
+                  sequence="1"/>
+        
+        <!-- Patient Management -->
+        <menuitem id="menu_pharmacy_patients" 
+                  name="Patients" 
+                  parent="menu_pharmacy_root" 
+                  sequence="10"/>
+        
+        <menuitem id="menu_pharmacy_patient_list" 
+                  name="All Patients" 
+                  parent="menu_pharmacy_patients" 
+                  action="action_pharmacy_patient" 
+                  sequence="1"/>
+        
+        <menuitem id="menu_pharmacy_patient_tracking" 
+                  name="Patient Journey" 
+                  parent="menu_pharmacy_patients" 
+                  action="action_pharmacy_patient_tracking" 
+                  sequence="2"/>
+        
+        <!-- Prescription Management -->
+        <menuitem id="menu_pharmacy_prescriptions" 
+                  name="Prescriptions" 
+                  parent="menu_pharmacy_root" 
+                  sequence="20"/>
+        
+        <menuitem id="menu_pharmacy_prescription_list" 
+                  name="All Prescriptions" 
+                  parent="menu_pharmacy_prescriptions" 
+                  action="action_pharmacy_prescription" 
+                  sequence="1"/>
+        
+        <menuitem id="menu_pharmacy_prescriber_list" 
+                  name="Prescribers" 
+                  parent="menu_pharmacy_prescriptions" 
+                  action="action_pharmacy_prescriber" 
+                  sequence="2"/>
+        
+        <!-- Insurance Management -->
+        <menuitem id="menu_pharmacy_insurance" 
+                  name="Insurance" 
+                  parent="menu_pharmacy_root" 
+                  sequence="30"/>
+        
+        <menuitem id="menu_pharmacy_insurance_claim_list" 
+                  name="Claims" 
+                  parent="menu_pharmacy_insurance" 
+                  action="action_pharmacy_insurance_claim" 
+                  sequence="1"/>
+        
+        <menuitem id="menu_pharmacy_insurance_provider_list" 
+                  name="Providers" 
+                  parent="menu_pharmacy_insurance" 
+                  action="action_pharmacy_insurance_provider" 
+                  sequence="2"/>
+        
+        <menuitem id="menu_pharmacy_insurance_plan_list" 
+                  name="Plans" 
+                  parent="menu_pharmacy_insurance" 
+                  action="action_pharmacy_insurance_plan" 
+                  sequence="3"/>
+        
+        <!-- POS and Payments -->
+        <menuitem id="menu_pharmacy_pos" 
+                  name="Point of Sale" 
+                  parent="menu_pharmacy_root" 
+                  sequence="40"/>
+        
+        <menuitem id="menu_pharmacy_pos_transactions" 
+                  name="Transactions" 
+                  parent="menu_pharmacy_pos" 
+                  action="action_pharmacy_pos" 
+                  sequence="1"/>
+        
+        <menuitem id="menu_pharmacy_payments" 
+                  name="Payments" 
+                  parent="menu_pharmacy_pos" 
+                  action="action_pharmacy_payment" 
+                  sequence="2"/>
+        
+        <!-- Reports -->
+        <menuitem id="menu_pharmacy_reports" 
+                  name="Reports" 
+                  parent="menu_pharmacy_root" 
+                  sequence="50"/>
+        
+        <menuitem id="menu_pharmacy_daily_sales" 
+                  name="Daily Sales" 
+                  parent="menu_pharmacy_reports" 
+                  action="action_pharmacy_reports" 
+                  sequence="1"/>
+        
+        <!-- Configuration -->
+        <menuitem id="menu_pharmacy_configuration" 
+                  name="Configuration" 
+                  parent="menu_pharmacy_root" 
+                  sequence="100"
+                  groups="soflink_pharm.group_pharmacy_manager"/>
+        
+        <menuitem id="menu_pharmacy_config_settings" 
+                  name="Settings" 
+                  parent="menu_pharmacy_configuration" 
+                  action="action_pharmacy_config" 
+                  sequence="1"/>
+        
+    </data>
+</odoo>

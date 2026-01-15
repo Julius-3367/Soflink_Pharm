@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+<record id="view_pharmacy_prescriber_tree" model="ir.ui.view">
+<field name="name">pharmacy.prescriber.tree</field><field name="model">pharmacy.prescriber</field>
+<field name="arch" type="xml">
+<list><field name="prescriber_id"/><field name="full_name"/><field name="license_number"/><field name="specialty"/><field name="status" widget="badge"/></list>
+</field></record>
+<record id="view_pharmacy_prescriber_form" model="ir.ui.view">
+<field name="name">pharmacy.prescriber.form</field><field name="model">pharmacy.prescriber</field>
+<field name="arch" type="xml">
+<form><sheet><group><group><field name="full_name"/><field name="license_number"/><field name="specialty"/></group><group><field name="phone"/><field name="email"/><field name="status"/></group></group></sheet></form>
+</field></record>
+<record id="action_pharmacy_prescriber" model="ir.actions.act_window">
+<field name="name">Prescribers</field><field name="res_model">pharmacy.prescriber</field><field name="view_mode">tree,form</field>
+</record>
+</data></odoo>

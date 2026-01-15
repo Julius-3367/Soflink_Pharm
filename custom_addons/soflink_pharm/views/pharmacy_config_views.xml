@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+<record id="view_pharmacy_config_form" model="ir.ui.view">
+<field name="name">pharmacy.config.form</field><field name="model">pharmacy.config</field>
+<field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="auto_generate_patient_id"/><field name="require_prescription_verification"/><field name="enable_insurance"/></group></sheet></form></field>
+</record>
+<record id="action_pharmacy_config" model="ir.actions.act_window">
+<field name="name">Configuration</field><field name="res_model">pharmacy.config</field><field name="view_mode">tree,form</field>
+</record>
+</data></odoo>

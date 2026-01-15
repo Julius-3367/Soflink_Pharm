@@ -1,0 +1,15 @@
+/* Soflink Pharm CSS */
+.o_pharmacy_patient_allergy_alert {
+    background-color: #ffebee;
+    border: 2px solid #f44336;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.o_pharmacy_insurance_active {
+    color: #4caf50;
+}
+
+.o_pharmacy_insurance_inactive {
+    color: #f44336;
+}

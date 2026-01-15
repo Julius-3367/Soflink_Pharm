@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+<record id="view_pharmacy_payment_tree" model="ir.ui.view">
+<field name="name">pharmacy.payment.tree</field><field name="model">pharmacy.payment</field>
+<field name="arch" type="xml"><list><field name="name"/><field name="patient_id"/><field name="payment_method"/><field name="total_amount"/><field name="status" widget="badge"/></list></field>
+</record>
+<record id="action_pharmacy_payment" model="ir.actions.act_window">
+<field name="name">Payments</field><field name="res_model">pharmacy.payment</field><field name="view_mode">tree,form</field>
+</record>
+</data></odoo>

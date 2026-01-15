@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+<record id="view_pharmacy_prescription_item_tree" model="ir.ui.view">
+<field name="name">pharmacy.prescription.item.list</field>
+<field name="model">pharmacy.prescription.item</field>
+<field name="arch" type="xml">
+<list><field name="product_id"/><field name="quantity"/><field name="price_total"/></list>
+</field></record>
+</data></odoo>

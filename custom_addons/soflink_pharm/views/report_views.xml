@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+<!-- Reports placeholder -->
+<record id="action_pharmacy_reports" model="ir.actions.act_window">
+<field name="name">Pharmacy Reports</field><field name="res_model">pharmacy.prescription</field><field name="view_mode">tree</field>
+</record>
+</data></odoo>

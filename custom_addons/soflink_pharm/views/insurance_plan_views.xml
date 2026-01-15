@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo><data>
+<record id="view_pharmacy_insurance_plan_tree" model="ir.ui.view">
+<field name="name">pharmacy.insurance.plan.tree</field><field name="model">pharmacy.insurance.plan</field>
+<field name="arch" type="xml"><list><field name="name"/><field name="code"/><field name="provider_id"/><field name="coverage_percentage"/><field name="status" widget="badge"/></list></field>
+</record>
+<record id="action_pharmacy_insurance_plan" model="ir.actions.act_window">
+<field name="name">Insurance Plans</field><field name="res_model">pharmacy.insurance.plan</field><field name="view_mode">tree,form</field>
+</record>
+</data></odoo>

@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Patient List View -->
+        <record id="view_pharmacy_patient_tree" model="ir.ui.view">
+            <field name="name">pharmacy.patient.list</field>
+            <field name="model">pharmacy.patient</field>
+            <field name="arch" type="xml">
+                <list string="Patients" decoration-danger="has_allergies" decoration-success="insurance_status=='active'">
+                    <field name="patient_id"/>
+                    <field name="full_name"/>
+                    <field name="age"/>
+                    <field name="phone"/>
+                    <field name="insurance_status" widget="badge" decoration-success="insurance_status=='active'"
+                           decoration-warning="insurance_status=='expired'" decoration-danger="insurance_status=='inactive'"/>
+                    <field name="has_allergies" column_invisible="True"/>
+                    <field name="prescription_count"/>
+                    <field name="last_visit"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Patient Form View -->
+        <record id="view_pharmacy_patient_form" model="ir.ui.view">
+            <field name="name">pharmacy.patient.form</field>
+            <field name="model">pharmacy.patient</field>
+            <field name="arch" type="xml">
+                <form string="Patient">
+                    <header>
+                        <button name="action_view_prescriptions" type="object" string="View Prescriptions" 
+                                class="oe_highlight" invisible="prescription_count == 0"/>
+                        <button name="action_view_tracking" type="object" string="View Journey" class="oe_stat_button"/>
+                    </header>
+                    <sheet>
+                        <field name="photograph" widget="image" class="oe_avatar"/>
+                        <div class="oe_title">
+                            <label for="full_name" class="oe_edit_only"/>
+                            <h1>
+                                <field name="full_name" placeholder="Patient Full Name"/>
+                            </h1>
+                            <h2>
+                                <field name="patient_id" readonly="1"/>
+                            </h2>
+                        </div>
+                        <group>
+                            <group name="personal_info" string="Personal Information">
+                                <field name="date_of_birth"/>
+                                <field name="age"/>
+                                <field name="gender"/>
+                                <field name="id_number"/>
+                            </group>
+                            <group name="contact_info" string="Contact Information">
+                                <field name="phone" widget="phone"/>
+                                <field name="phone_alternate" widget="phone"/>
+                                <field name="email" widget="email"/>
+                                <field name="address"/>
+                            </group>
+                        </group>
+                        
+                        <group name="insurance_info" string="Insurance Information">
+                            <group>
+                                <field name="insurance_plan_id"/>
+                                <field name="insurance_provider_id"/>
+                                <field name="insurance_status" widget="badge"/>
+                            </group>
+                            <group>
+                                <field name="policy_number"/>
+                                <field name="group_number"/>
+                            </group>
+                        </group>
+                        
+                        <group name="emergency_contact" string="Emergency Contact">
+                            <group>
+                                <field name="emergency_contact_name"/>
+                                <field name="emergency_contact_relationship"/>
+                            </group>
+                            <group>
+                                <field name="emergency_contact_phone" widget="phone"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Medical History" name="medical_history">
+                                <group>
+                                    <field name="allergies" widget="text" 
+                                           style="background-color: #ffebee; border: 2px solid #f44336;"
+                                           placeholder="List all drug allergies here..."/>
+                                    <field name="chronic_conditions" widget="text" 
+                                           placeholder="Diabetes, Hypertension, etc."/>
+                                    <field name="adverse_reactions" widget="text" 
+                                           placeholder="Previous adverse drug reactions..."/>
+                                </group>
+                            </page>
+                            <page string="Prescriptions" name="prescriptions">
+                                <field name="prescription_ids">
+                                    <list>
+                                        <field name="prescription_number"/>
+                                        <field name="prescription_date"/>
+                                        <field name="prescriber_id"/>
+                                        <field name="status" widget="badge"/>
+                                        <field name="total_amount"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Journey Tracking" name="tracking">
+                                <field name="tracking_ids">
+                                    <list>
+                                        <field name="timestamp"/>
+                                        <field name="status" widget="badge"/>
+                                        <field name="user_id"/>
+                                        <field name="time_in_status"/>
+                                        <field name="notes"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Notes" name="notes">
+                                <field name="notes" widget="text" placeholder="Additional patient notes..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Patient Search View -->
+        <record id="view_pharmacy_patient_search" model="ir.ui.view">
+            <field name="name">pharmacy.patient.search</field>
+            <field name="model">pharmacy.patient</field>
+            <field name="arch" type="xml">
+                <search string="Search Patients">
+                    <field name="patient_id"/>
+                    <field name="full_name"/>
+                    <field name="phone"/>
+                    <field name="id_number"/>
+                    <field name="insurance_provider_id"/>
+                    <filter string="Has Allergies" name="has_allergies" domain="[('has_allergies', '=', True)]"/>
+                    <filter string="Active Insurance" name="active_insurance" domain="[('insurance_status', '=', 'active')]"/>
+                    <filter string="No Insurance" name="no_insurance" domain="[('insurance_status', '=', 'inactive')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Insurance Provider" name="group_insurance_provider" 
+                                context="{'group_by': 'insurance_provider_id'}"/>
+                        <filter string="Insurance Status" name="group_insurance_status" 
+                                context="{'group_by': 'insurance_status'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Patient Action -->
+        <record id="action_pharmacy_patient" model="ir.actions.act_window">
+            <field name="name">Patients</field>
+            <field name="res_model">pharmacy.patient</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_pharmacy_patient_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Register a new patient
+                </p>
+                <p>
+                    Click the create button to register a new patient in the system.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>
